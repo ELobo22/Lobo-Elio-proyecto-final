@@ -1,0 +1,6 @@
+2026-06-30 12:55:54,549 - test_logger - INFO - Obteniendo comentarios
+2026-06-30 12:55:54,989 - test_logger - INFO - Creando un nuevo post
+2026-06-30 12:55:55,164 - test_logger - INFO - Ejecutando test: test_get_all_posts
+2026-06-30 12:55:55,185 - test_logger - INFO - Ejecutando test: test_get_single_post
+2026-06-30 12:55:55,201 - test_logger - INFO - Ejecutando test: test_create_post
+2026-06-30 12:55:55,359 - test_logger - INFO - Ejecutando test: test_delete_post

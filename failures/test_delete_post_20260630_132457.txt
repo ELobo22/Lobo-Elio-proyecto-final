@@ -1,0 +1,30 @@
+Test fallido: test_delete_post
+Timestamp: 20260630_132457
+Status code: 200
+Response headers: {'Date': 'Tue, 30 Jun 2026 16:24:57 GMT', 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': '2', 'Connection': 'keep-alive', 'Access-Control-Allow-Credentials': 'true', 'Cache-Control': 'no-cache', 'Etag': 'W/"2-vyGp6PvFo4RvsFtPoIWeCReyIC8"', 'Expires': '-1', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Pragma': 'no-cache', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=MrnRAWmUuMaeoxmagl5DzYDY41%2BRqUYn9NQqKNrrITQ%3D\\u0026sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d\\u0026ts=1782836697"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=MrnRAWmUuMaeoxmagl5DzYDY41%2BRqUYn9NQqKNrrITQ%3D&sid=e11707d5-02a7-43ef-b45e-2cf4d2036f7d&ts=1782836697"', 'Server': 'cloudflare', 'Vary': 'Origin, Accept-Encoding', 'Via': '2.0 heroku-router', 'X-Content-Type-Options': 'nosniff', 'X-Powered-By': 'Express', 'X-Ratelimit-Limit': '1000', 'X-Ratelimit-Remaining': '997', 'X-Ratelimit-Reset': '1782836720', 'Cf-Cache-Status': 'DYNAMIC', 'CF-RAY': 'a13e862d983f8126-EZE', 'alt-svc': 'h3=":443"; ma=86400'}
+Response body: {}
+Error: self = <test_api_posts.TestPostsAPI object at 0x00000217A7C49810>, api_client = <pages.api_client.JSONPlaceholderAPI object at 0x00000217A7C91A90>, logger = <Logger test_logger (DEBUG)>
+capture_response = <function capture_response.<locals>._capture_response at 0x00000217A7C9BA00>
+
+    def test_delete_post(self, api_client, logger, capture_response):
+        logger.info("Ejecutando test: test_delete_post")
+        post_id = 1
+        response = api_client.delete_post(post_id)
+        capture_response(response)   # <--- CORREGIDO
+        assert response.status_code == 200
+        get_response = api_client.get_post(post_id)
+>       assert get_response.json() == {} or 'id' not in get_response.json()
+E       AssertionError: assert ({'body': 'qui..., 'userId': 1} == {}
+E         Left contains 4 more items:
+E         {'body': 'quia et suscipit\n'
+E                  'suscipit recusandae consequuntur expedita et cum\n'
+E                  'reprehenderit molestiae ut ut quas totam\n'
+E                  'nostrum rerum est autem sunt rem eveniet architecto',
+E          'id': 1,
+E          'title': 'sunt aut facere repellat provident occaecati excepturi optio '...
+E         
+E         ...Full output truncated (14 lines hidden), use '-vv' to show or 'id' not in {'body': 'quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto', 'id': 1, 'title': 'sunt aut facere repellat provident occaecati excepturi optio reprehenderit', 'userId': 1})
+E        +  where {'body': 'quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto', 'id': 1, 'title': 'sunt aut facere repellat provident occaecati excepturi optio reprehenderit', 'userId': 1} = <bound method Response.json of <Response [200]>>()
+E        +    where <bound method Response.json of <Response [200]>> = <Response [200]>.json
+
+tests\test_api_posts.py:44: AssertionError

@@ -1,0 +1,13 @@
+Test fallido: test_delete_post
+Timestamp: 20260630_125555
+Error: self = <test_api_posts.TestPostsAPI object at 0x000001A897F916E0>, api_client = <pages.api_client.JSONPlaceholderAPI object at 0x000001A897FE1940>, logger = <Logger test_logger (DEBUG)>
+capture_response = <function capture_response.<locals>._capture at 0x000001A897FEB7F0>
+
+    def test_delete_post(self, api_client, logger, capture_response):
+        logger.info("Ejecutando test: test_delete_post")
+        post_id = 1  # Suponemos que existe
+        response = api_client.delete_post(post_id)
+>       capture_response(request.node, response)
+E       NameError: name 'request' is not defined
+
+tests\test_api_posts.py:50: NameError

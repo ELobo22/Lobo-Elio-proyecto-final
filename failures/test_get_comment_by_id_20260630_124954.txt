@@ -1,0 +1,12 @@
+Test fallido: test_get_comment_by_id
+Timestamp: 20260630_124954
+Error: self = <test_api_comments.TestCommentsAPI object at 0x000001C5ED413110>, api_client = <pages.api_client.JSONPlaceholderAPI object at 0x000001C5ED42EF90>, logger = <Logger test_logger (DEBUG)>
+capture_response = <function capture_response.<locals>._capture at 0x000001C5ED554A90>
+
+    def test_get_comment_by_id(self, api_client, logger, capture_response):
+        comment_id = 1
+        response = api_client.get_comment(comment_id)
+>       capture_response(request.node, response)
+E       NameError: name 'request' is not defined
+
+tests\test_api_comments.py:17: NameError

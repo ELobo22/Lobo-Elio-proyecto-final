@@ -1,0 +1,13 @@
+Test fallido: test_delete_post
+Timestamp: 20260630_130910
+Error: self = <test_api_posts.TestPostsAPI object at 0x0000014C2E9C95B0>, api_client = <pages.api_client.JSONPlaceholderAPI object at 0x0000014C2EA117F0>, logger = <Logger test_logger (DEBUG)>
+capture_response = <function capture_response.<locals>._capture at 0x0000014C2EA1BD70>
+
+    def test_delete_post(self, api_client, logger, capture_response):
+        logger.info("Ejecutando test: test_delete_post")
+        post_id = 1
+        response = api_client.delete_post(post_id)
+>       capture_response(response)   # <--- CORREGIDO
+E       TypeError: capture_response.<locals>._capture() missing 1 required positional argument: 'response'
+
+tests\test_api_posts.py:41: TypeError

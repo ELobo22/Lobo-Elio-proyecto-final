@@ -1,0 +1,12 @@
+Test fallido: test_get_all_posts
+Timestamp: 20260630_130910
+Error: self = <test_api_posts.TestPostsAPI object at 0x0000014C2E957ED0>, api_client = <pages.api_client.JSONPlaceholderAPI object at 0x0000014C2EA117F0>, logger = <Logger test_logger (DEBUG)>
+capture_response = <function capture_response.<locals>._capture at 0x0000014C2EA199B0>
+
+    def test_get_all_posts(self, api_client, logger, capture_response):
+        logger.info("Ejecutando test: test_get_all_posts")
+        response = api_client.get_posts()
+>       capture_response(response)   # <--- CORREGIDO
+E       TypeError: capture_response.<locals>._capture() missing 1 required positional argument: 'response'
+
+tests\test_api_posts.py:7: TypeError

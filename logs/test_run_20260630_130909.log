@@ -1,0 +1,8 @@
+2026-06-30 13:09:09,751 - test_logger - INFO - Obteniendo comentarios
+2026-06-30 13:09:10,349 - test_logger - INFO - === INICIO FLUJO: Crear, Obtener, Eliminar ===
+2026-06-30 13:09:10,349 - test_logger - INFO - Paso 1: Crear un nuevo post
+2026-06-30 13:09:10,509 - test_logger - INFO - Ejecutando test: test_get_all_posts
+2026-06-30 13:09:10,525 - test_logger - INFO - Ejecutando test: test_get_single_post
+2026-06-30 13:09:10,540 - test_logger - INFO - Ejecutando test: test_create_post
+2026-06-30 13:09:10,698 - test_logger - INFO - Ejecutando test: test_delete_post
+2026-06-30 13:09:10,854 - test_logger - INFO - Ejecutando test: test_get_nonexistent_post

@@ -1,0 +1,27 @@
+Test fallido: test_create_and_get_post
+Timestamp: 20260630_132456
+Error: self = <test_api_flow.TestAPIFlow object at 0x00000217A7BC7C50>, api_client = <pages.api_client.JSONPlaceholderAPI object at 0x00000217A7C91A90>, logger = <Logger test_logger (DEBUG)>
+capture_response = <function capture_response.<locals>._capture_response at 0x00000217A7C9A140>
+
+    def test_create_and_get_post(self, api_client, logger, capture_response):
+        logger.info("=== INICIO FLUJO: Crear, Obtener, Eliminar ===")
+    
+        # 1. Crear
+        logger.info("Paso 1: Crear un nuevo post")
+        new_post = {"title": "Flow test title", "body": "Contenido del flow", "userId": 1}
+        create_resp = api_client.create_post(new_post)
+        capture_response(create_resp)   # <--- CORREGIDO
+        assert create_resp.status_code == 201
+        post_data = create_resp.json()
+        post_id = post_data['id']
+        logger.info(f"Post creado con id {post_id}")
+    
+        # 2. Obtener
+        logger.info(f"Paso 2: Obtener el post con id {post_id}")
+        get_resp = api_client.get_post(post_id)
+        capture_response(get_resp)   # <--- CORREGIDO
+>       assert get_resp.status_code == 200
+E       assert 404 == 200
+E        +  where 404 = <Response [404]>.status_code
+
+tests\test_api_flow.py:21: AssertionError

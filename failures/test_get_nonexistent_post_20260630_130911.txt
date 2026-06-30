@@ -1,0 +1,12 @@
+Test fallido: test_get_nonexistent_post
+Timestamp: 20260630_130911
+Error: self = <test_api_posts.TestPostsAPI object at 0x0000014C2E9AD5B0>, api_client = <pages.api_client.JSONPlaceholderAPI object at 0x0000014C2EA117F0>, logger = <Logger test_logger (DEBUG)>
+capture_response = <function capture_response.<locals>._capture at 0x0000014C2EAB4510>
+
+    def test_get_nonexistent_post(self, api_client, logger, capture_response):
+        logger.info("Ejecutando test: test_get_nonexistent_post")
+        response = api_client.get_post(99999)
+>       capture_response(response)   # <--- CORREGIDO
+E       TypeError: capture_response.<locals>._capture() missing 1 required positional argument: 'response'
+
+tests\test_api_posts.py:50: TypeError

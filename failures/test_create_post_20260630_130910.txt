@@ -1,0 +1,13 @@
+Test fallido: test_create_post
+Timestamp: 20260630_130910
+Error: self = <test_api_posts.TestPostsAPI object at 0x0000014C2E9C89D0>, api_client = <pages.api_client.JSONPlaceholderAPI object at 0x0000014C2EA117F0>, logger = <Logger test_logger (DEBUG)>
+capture_response = <function capture_response.<locals>._capture at 0x0000014C2EA1B8A0>
+
+    def test_create_post(self, api_client, logger, capture_response):
+        logger.info("Ejecutando test: test_create_post")
+        new_post = {"title": "foo", "body": "bar", "userId": 1}
+        response = api_client.create_post(new_post)
+>       capture_response(response)   # <--- CORREGIDO
+E       TypeError: capture_response.<locals>._capture() missing 1 required positional argument: 'response'
+
+tests\test_api_posts.py:29: TypeError

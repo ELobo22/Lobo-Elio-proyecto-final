@@ -1,0 +1,17 @@
+Test fallido: test_create_post
+Timestamp: 20260630_130412
+Error: self = <test_api_posts.TestPostsAPI object at 0x0000029C3F309350>, api_client = <pages.api_client.JSONPlaceholderAPI object at 0x0000029C3F351BE0>, logger = <Logger test_logger (DEBUG)>
+capture_response = <function capture_response.<locals>._capture_response at 0x0000029C3F35AFB0>
+
+    def test_create_post(self, api_client, logger, capture_response):
+        logger.info("Ejecutando test: test_create_post")
+        new_post = {
+            "title": "foo",
+            "body": "bar",
+            "userId": 1
+        }
+        response = api_client.create_post(new_post)
+>       capture_response(request.node, response)
+E       NameError: name 'request' is not defined
+
+tests\test_api_posts.py:37: NameError

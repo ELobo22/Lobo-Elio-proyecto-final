@@ -1,0 +1,13 @@
+Test fallido: test_create_and_get_post
+Timestamp: 20260630_130412
+Error: self = <test_api_flow.TestAPIFlow object at 0x0000029C3F3642D0>, api_client = <pages.api_client.JSONPlaceholderAPI object at 0x0000029C3F351BE0>, logger = <Logger test_logger (DEBUG)>
+capture_response = <function capture_response.<locals>._capture_response at 0x0000029C3F35A770>
+
+    def test_create_and_get_post(self, api_client, logger, capture_response):
+        logger.info("Creando un nuevo post")
+        new_post = {"title": "Flow test", "body": "Contenido del flow", "userId": 1}
+        create_resp = api_client.create_post(new_post)
+>       capture_response(request.node, create_resp)
+E       NameError: name 'request' is not defined
+
+tests\test_api_flow.py:9: NameError

@@ -1,0 +1,13 @@
+Test fallido: test_get_single_post
+Timestamp: 20260630_124954
+Error: self = <test_api_posts.TestPostsAPI object at 0x000001C5ED412FD0>, api_client = <pages.api_client.JSONPlaceholderAPI object at 0x000001C5ED42EF90>, logger = <Logger test_logger (DEBUG)>
+capture_response = <function capture_response.<locals>._capture at 0x000001C5ECEFEC40>
+
+    def test_get_single_post(self, api_client, logger, capture_response):
+        logger.info("Ejecutando test: test_get_single_post")
+        post_id = 1
+        response = api_client.get_post(post_id)
+>       capture_response(request.node, response)
+E       NameError: name 'request' is not defined
+
+tests\test_api_posts.py:21: NameError
